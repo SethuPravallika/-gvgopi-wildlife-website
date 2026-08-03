@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. G.V. Gopi — Scientist-F, Wildlife Institute of India</title>
+<meta name="description" content="Official website of Dr. G.V. Gopi, Scientist-F at the Wildlife Institute of India — research on wetland ecology, Himalayan biodiversity, and species conservation.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">Dr. G.V. Gopi<small>Wildlife Institute of India</small></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#awards">Awards</a></li>
+      <li><a href="#publications">Research</a></li>
+      <li><a href="#contributions">Contributions</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="/admin" class="nav-admin-link" title="Admin login">Admin</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HOME / HERO ============ -->
+<header class="hero" id="home">
+  <div class="hero-bg" id="heroBg" style="background-image:url('/assets/hero-fallback.svg')"></div>
+  <div class="container hero-content">
+    <p class="eyebrow hero-eyebrow">Scientist &middot; Wildlife Institute of India</p>
+    <h1 class="hero-title" id="heroTitle">Dr. G.V. Gopi<br><em>Conservation Ecologist</em></h1>
+    <p class="hero-tagline" id="heroTagline">Conservation ecologist working at the intersection of wetlands, the Himalaya, and the species that depend on them.</p>
+    <div class="hero-cta">
+      <a href="#publications" class="btn btn-primary">Browse Research</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-meta">
+      <div><span>Designation</span>Scientist &ndash; F</div>
+      <div><span>Institute</span>Wildlife Institute of India, Dehradun</div>
+      <div><span>Focus</span>Wetlands &middot; Himalaya &middot; Threatened Species</div>
+    </div>
+  </div>
+</header>
+
+<svg class="contour-divider" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,40 Q150,10 300,35 T600,30 T900,45 T1200,25" />
+  <path d="M0,50 Q150,25 300,48 T600,42 T900,55 T1200,38" />
+  <path d="M0,20 Q150,-5 300,18 T600,12 T900,28 T1200,8" />
+</svg>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">About</p>
+      <h2 class="section-title">Field notes &amp; background</h2>
+      <p class="section-intro">A quick profile of Dr. Gopi's role, training, and the questions that drive his research.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal">
+        <div class="about-photo">
+          <img id="aboutPhoto" src="/assets/portrait-placeholder.svg" alt="Portrait of Dr. G.V. Gopi">
+        </div>
+        <div class="field-tag">
+          <dl>
+            <div><dt>Designation</dt><dd id="fieldDesignation">Scientist &ndash; F</dd></div>
+            <div><dt>Institute</dt><dd id="fieldInstitute">Wildlife Institute of India</dd></div>
+            <div><dt>Email</dt><dd id="fieldEmail">gopigv@wii.gov.in</dd></div>
+            <div><dt>Phone</dt><dd id="fieldPhone">&mdash;</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div>
+        <div class="about-bio reveal" id="aboutBio">
+          <p class="loading-note">Loading biography…</p>
+        </div>
+
+        <div class="subblock reveal">
+          <h3>Research interests</h3>
+          <ul class="chip-list" id="researchInterests"></ul>
+        </div>
+
+        <div class="subblock reveal">
+          <h3>Education</h3>
+          <ul class="timeline" id="educationList"></ul>
+        </div>
+
+        <div class="subblock reveal">
+          <h3>Academic positions</h3>
+          <ul class="timeline" id="positionsList"></ul>
+        </div>
+
+        <div class="subblock reveal">
+          <h3>Professional memberships</h3>
+          <ul class="chip-list" id="membershipsList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="contour-divider flip" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,40 Q150,10 300,35 T600,30 T900,45 T1200,25" />
+  <path d="M0,50 Q150,25 300,48 T600,42 T900,55 T1200,38" />
+</svg>
+
+<!-- ============ ACHIEVEMENTS ============ -->
+<section class="section section-alt" id="achievements">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Recognition</p>
+      <h2 class="section-title">Achievements</h2>
+      <p class="section-intro">Milestones, appointments, and contributions to wildlife policy and conservation science.</p>
+    </div>
+    <div class="info-scroller-wrap reveal" id="achievementsScrollerWrap">
+      <div class="info-scroller" id="achievementsScroller">
+        <p class="loading-note">Loading achievements…</p>
+      </div>
+    </div>
+    <div class="info-view-more" id="achievementsMoreWrap" style="display:none;">
+      <button class="btn btn-dark" id="achievementsMoreBtn">View all achievements</button>
+    </div>
+    <div class="info-grid-full reveal" id="achievementsFullGrid" style="display:none;"></div>
+  </div>
+</section>
+
+<!-- ============ AWARDS ============ -->
+<section class="section" id="awards">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Honours</p>
+      <h2 class="section-title">Awards</h2>
+      <p class="section-intro">Awards and honours received for research and service to conservation.</p>
+    </div>
+    <div class="info-scroller-wrap reveal" id="awardsScrollerWrap">
+      <div class="info-scroller" id="awardsScroller">
+        <p class="loading-note">Loading awards…</p>
+      </div>
+    </div>
+    <div class="info-view-more" id="awardsMoreWrap" style="display:none;">
+      <button class="btn btn-dark" id="awardsMoreBtn">View all awards</button>
+    </div>
+    <div class="info-grid-full reveal" id="awardsFullGrid" style="display:none;"></div>
+  </div>
+</section>
+
+<svg class="contour-divider" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,40 Q150,10 300,35 T600,30 T900,45 T1200,25" />
+  <path d="M0,50 Q150,25 300,48 T600,42 T900,55 T1200,38" />
+  <path d="M0,20 Q150,-5 300,18 T600,12 T900,28 T1200,8" />
+</svg>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section class="section section-alt" id="publications">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Research</p>
+      <h2 class="section-title">Publications</h2>
+      <p class="section-intro">Peer-reviewed papers, reports, and book chapters. Each title links to the published version where available.</p>
+    </div>
+
+    <div class="pub-filter reveal" id="pubFilter">
+      <button class="pill-btn active" data-year="all">All years</button>
+    </div>
+
+    <ul class="pub-list reveal" id="pubList">
+      <li class="loading-note">Loading publications…</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CONTRIBUTIONS (scrolling photos / videos / conferences / seminars / teaching) ============ -->
+<section class="section section-dark" id="contributions">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">In the field</p>
+      <h2 class="section-title">Contributions &amp; Events</h2>
+      <p class="section-intro" style="color: var(--parchment-dim); opacity:.85;">
+        Conferences, seminars, teaching engagements, and fieldwork — with photos and videos from each. Scroll sideways or use the arrows to explore.
+      </p>
+    </div>
+
+    <div class="tabs reveal" id="eventTabs">
+      <button class="tab-btn active" data-type="all">All</button>
+      <button class="tab-btn" data-type="conference">Conferences</button>
+      <button class="tab-btn" data-type="seminar">Seminars</button>
+      <button class="tab-btn" data-type="teaching">Teaching</button>
+      <button class="tab-btn" data-type="workshop">Workshops</button>
+      <button class="tab-btn" data-type="fieldwork">Fieldwork</button>
+    </div>
+
+    <div class="scroller-wrap reveal">
+      <div class="scroller" id="eventScroller">
+        <p class="loading-note">Loading events…</p>
+      </div>
+      <div class="scroller-nav">
+        <button id="scrollLeft" aria-label="Scroll left">&#8592;</button>
+        <button id="scrollRight" aria-label="Scroll right">&#8594;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow">Reach out</p>
+      <h2 class="section-title">Contact</h2>
+      <p class="section-intro">For collaborations, media queries, student inquiries, or general correspondence.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Office</h3>
+        <div class="contact-row">
+          <div class="icon">@</div>
+          <div><strong>Email</strong><span id="contactEmail">gopigv@wii.gov.in</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon">#</div>
+          <div><strong>Phone</strong><span id="contactPhone">&mdash;</span></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon">&#9673;</div>
+          <div><strong>Address</strong><span id="contactAddress">Wildlife Institute of India, Chandrabani, Dehradun 248001, Uttarakhand, India</span></div>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <h3>Send a message</h3>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="cf-subject">Subject</label>
+            <input type="text" id="cf-subject" name="subject">
+          </div>
+          <div class="form-group">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-dark">Send Message</button>
+          <p class="form-note" id="contactFormNote"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONNECT (social / media links) ============ -->
+<section class="section section-dark" id="connect" style="padding-top:60px; padding-bottom:70px;">
+  <div class="container" style="text-align:center;">
+    <p class="eyebrow" style="justify-content:center;">Stay connected</p>
+    <h2 class="section-title" style="margin-bottom:26px;">Follow &amp; Connect</h2>
+    <div class="social-icons" id="socialIcons">
+      <p class="loading-note" style="color:var(--parchment-dim);">Loading…</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Dr. G.V. Gopi</h4>
+        <p style="max-width:320px; font-size:.9rem; opacity:.75;">Scientist &ndash; F, Wildlife Institute of India. Wetland ecology, Himalayan biodiversity, and conservation policy.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#publications">Research Papers</a></li>
+          <li><a href="#contributions">Contributions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Affiliation</h4>
+        <ul class="footer-links" id="affiliationLinks">
+          <li>Loading…</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="footerYear"></span> Dr. G.V. Gopi. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ INFO MODAL (achievements / awards full detail) ============ -->
+<div class="info-modal" id="infoModal">
+  <div class="info-modal-content">
+    <button class="info-modal-close" id="infoModalClose" aria-label="Close">&times;</button>
+    <div id="infoModalBody"></div>
+  </div>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-content">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <div id="lightboxMedia"></div>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

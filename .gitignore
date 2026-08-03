@@ -1,0 +1,14 @@
+node_modules/
+.env
+data/*.db
+data/*.db-journal
+uploads/photos/*
+uploads/videos/*
+uploads/documents/*
+uploads/profile/*
+!uploads/photos/.gitkeep
+!uploads/videos/.gitkeep
+!uploads/documents/.gitkeep
+!uploads/profile/.gitkeep
+.DS_Store
+npm-debug.log*

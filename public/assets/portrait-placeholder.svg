@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <rect width="400" height="500" fill="#2f5d5a"/>
+  <g fill="#f3eee1" fill-opacity="0.9">
+    <circle cx="200" cy="190" r="70"/>
+    <path d="M70,470 C70,360 130,310 200,310 C270,310 330,360 330,470 Z"/>
+  </g>
+  <g fill="none" stroke="#f3eee1" stroke-opacity="0.15" stroke-width="2">
+    <path d="M-20,440 Q200,400 420,440"/>
+    <path d="M-20,460 Q200,425 420,460"/>
+  </g>
+  <text x="200" y="30" text-anchor="middle" font-family="monospace" font-size="14" fill="#dcbb70" letter-spacing="2">PHOTO PENDING — UPLOAD FROM ADMIN</text>
+</svg>

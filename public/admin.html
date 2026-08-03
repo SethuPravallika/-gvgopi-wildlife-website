@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Dr. G.V. Gopi</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <p class="eyebrow">Restricted access</p>
+    <h1>Admin sign in</h1>
+    <div class="form-group">
+      <label for="loginUsername">Username</label>
+      <input type="text" id="loginUsername" autocomplete="username" required>
+    </div>
+    <div class="form-group">
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="btn btn-gold btn-block">Log in</button>
+    <p class="login-note" id="loginNote"></p>
+    <a href="/" class="view-site-link" style="margin-top:14px;">&larr; Back to public site</a>
+  </form>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="admin-shell" id="adminShell" style="display:none;">
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-brand">Gopi&nbsp;GV</div>
+      <span class="sidebar-sub">Content dashboard</span>
+    </div>
+    <nav id="sideNav">
+      <button data-panel="dashboard" class="active">Overview</button>
+      <button data-panel="profile">Home &amp; About</button>
+      <button data-panel="publications">Research Papers</button>
+      <button data-panel="awards">Awards</button>
+      <button data-panel="achievements">Achievements</button>
+      <button data-panel="events">Events &amp; Contributions</button>
+      <button data-panel="messages">Messages</button>
+      <button data-panel="settings">Settings</button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/" target="_blank" class="view-site-link">View public site &#8599;</a>
+      <span id="loggedInAs" style="opacity:.7;"></span>
+      <button id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ---------- OVERVIEW ---------- -->
+    <section class="panel active" id="panel-dashboard">
+      <div class="panel-head">
+        <div><h2>Welcome back</h2><p>A quick snapshot of everything currently on the site. Use the menu on the left to add, edit, or remove content — changes appear on the public site immediately.</p></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Content summary</h3>
+          <div id="summaryList" class="empty-state">Loading…</div>
+        </div>
+        <div class="card">
+          <h3>Unread messages</h3>
+          <div id="unreadPreview" class="empty-state">Loading…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- PROFILE (Home & About) ---------- -->
+    <section class="panel" id="panel-profile">
+      <div class="panel-head">
+        <div><h2>Home &amp; About</h2><p>This powers the hero banner and the About section on the public site.</p></div>
+      </div>
+
+      <div class="card">
+        <h3>Profile photo</h3>
+        <div class="upload-zone" id="photoDropzone">
+          <p>Click or drag a photo here to upload (used as your portrait and hero background).</p>
+          <p class="form-hint">Recommended: portrait orientation, at least 800×1000px, JPG or PNG, under 10&nbsp;MB. The full photo is always shown — it is never cropped.</p>
+          <input type="file" id="photoInput" accept="image/*">
+        </div>
+        <div class="progress-track" id="photoProgressTrack" style="display:none;"><div class="progress-fill" id="photoProgressFill"></div></div>
+      </div>
+
+      <form class="card" id="profileForm">
+        <h3>Basic details</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Full name</label><input type="text" name="full_name"></div>
+          <div class="form-group"><label>Designation</label><input type="text" name="designation"></div>
+          <div class="form-group span-2"><label>Institute</label><input type="text" name="institute"></div>
+          <div class="form-group span-2"><label>Address</label><input type="text" name="address"></div>
+          <div class="form-group"><label>Email</label><input type="email" name="email"></div>
+          <div class="form-group"><label>Phone</label><input type="text" name="phone"></div>
+          <div class="form-group span-2"><label>Hero tagline (one line, shown on Home)</label><input type="text" name="hero_tagline"></div>
+          <div class="form-group span-2"><label>Biography (one paragraph per line)</label><textarea name="bio" rows="8"></textarea></div>
+        </div>
+
+        <h3>Research interests</h3>
+        <div id="interestsRepeat"></div>
+        <button type="button" class="add-row-btn" data-repeat="interests">+ Add research interest</button>
+
+        <h3 style="margin-top:22px;">Education</h3>
+        <div id="educationRepeat"></div>
+        <button type="button" class="add-row-btn" data-repeat="education">+ Add degree</button>
+
+        <h3 style="margin-top:22px;">Academic positions</h3>
+        <div id="positionsRepeat"></div>
+        <button type="button" class="add-row-btn" data-repeat="positions">+ Add position</button>
+
+        <h3 style="margin-top:22px;">Professional memberships</h3>
+        <div id="membershipsRepeat"></div>
+        <button type="button" class="add-row-btn" data-repeat="memberships">+ Add membership</button>
+
+        <h3 style="margin-top:22px;">Social &amp; media links</h3>
+        <p class="form-hint">Shown as icons at the bottom of the public site. Use the platform name (Instagram, Twitter, LinkedIn, YouTube, ResearchGate, Google Scholar, Email, etc.) and the full link — for email use "mailto:you@example.com".</p>
+        <div id="socialRepeat"></div>
+        <button type="button" class="add-row-btn" data-repeat="social">+ Add social link</button>
+
+        <h3 style="margin-top:22px;">Affiliations</h3>
+        <p class="form-hint">Shown in the site footer under "Affiliation" (e.g. Wildlife Institute of India, Google Scholar, ResearchGate).</p>
+        <div id="affiliationsRepeat"></div>
+        <button type="button" class="add-row-btn" data-repeat="affiliations">+ Add affiliation</button>
+
+        <div style="margin-top:26px;">
+          <button type="submit" class="btn btn-primary">Save changes</button>
+          <span id="profileSaveNote" style="margin-left:12px; font-size:0.85rem;"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- ---------- PUBLICATIONS ---------- -->
+    <section class="panel" id="panel-publications">
+      <div class="panel-head">
+        <div><h2>Research papers</h2><p>Add each publication with a link to the paper (DOI/journal URL) or upload a PDF directly.</p></div>
+        <button class="btn btn-gold" id="newPubBtn">+ Add publication</button>
+      </div>
+
+      <form class="card" id="pubForm" style="display:none;">
+        <input type="hidden" id="pubId">
+        <div class="form-grid">
+          <div class="form-group span-2"><label>Authors</label><input type="text" id="pubAuthors" placeholder="Gopi, G.V., Kumar, A. et al." required></div>
+          <div class="form-group span-2"><label>Title</label><input type="text" id="pubTitle" required></div>
+          <div class="form-group"><label>Journal / source</label><input type="text" id="pubJournal"></div>
+          <div class="form-group"><label>Year</label><input type="number" id="pubYear"></div>
+          <div class="form-group span-2"><label>Volume / pages</label><input type="text" id="pubVolume" placeholder="e.g. 42(3): 112-118"></div>
+          <div class="form-group span-2"><label>Link to paper (DOI or URL)</label><input type="url" id="pubDoi" placeholder="https://doi.org/..."></div>
+          <div class="form-group checkbox-row span-2"><input type="checkbox" id="pubFeatured"><label style="margin:0;">Feature this publication</label></div>
+        </div>
+        <div class="form-group">
+          <label>Attach a PDF (optional, stored on this site)</label>
+          <input type="file" id="pubPdfInput" accept="application/pdf">
+          <div class="progress-track" id="pubProgressTrack" style="display:none;"><div class="progress-fill" id="pubProgressFill"></div></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save publication</button>
+        <button type="button" class="btn btn-outline" id="cancelPubBtn">Cancel</button>
+      </form>
+
+      <div class="card"><div id="pubListAdmin" class="empty-state">Loading…</div></div>
+    </section>
+
+    <!-- ---------- AWARDS ---------- -->
+    <section class="panel" id="panel-awards">
+      <div class="panel-head">
+        <div><h2>Awards</h2><p>Honours and awards received, with an optional photo.</p></div>
+        <button class="btn btn-gold" id="newAwardBtn">+ Add award</button>
+      </div>
+
+      <form class="card" id="awardForm" style="display:none;">
+        <input type="hidden" id="awardId">
+        <div class="form-grid">
+          <div class="form-group span-2"><label>Title</label><input type="text" id="awardTitle" required></div>
+          <div class="form-group"><label>Awarding body</label><input type="text" id="awardBody"></div>
+          <div class="form-group"><label>Year</label><input type="number" id="awardYear"></div>
+          <div class="form-group span-2"><label>Description</label><textarea id="awardDesc"></textarea></div>
+        </div>
+        <div class="form-group">
+          <label>Photo (optional)</label>
+          <input type="file" id="awardImageInput" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-primary">Save award</button>
+        <button type="button" class="btn btn-outline" id="cancelAwardBtn">Cancel</button>
+      </form>
+
+      <div class="card"><div id="awardListAdmin" class="empty-state">Loading…</div></div>
+    </section>
+
+    <!-- ---------- ACHIEVEMENTS ---------- -->
+    <section class="panel" id="panel-achievements">
+      <div class="panel-head">
+        <div><h2>Achievements</h2><p>Milestones, appointments, and notable contributions. Use the ↑ ↓ buttons on each item to control the order shown on the public site.</p></div>
+        <button class="btn btn-gold" id="newAchBtn">+ Add achievement</button>
+      </div>
+
+      <form class="card" id="achForm" style="display:none;">
+        <input type="hidden" id="achId">
+        <div class="form-grid">
+          <div class="form-group span-2"><label>Title</label><input type="text" id="achTitle" required></div>
+          <div class="form-group"><label>Year</label><input type="number" id="achYear"></div>
+          <div class="form-group span-2"><label>Description</label><textarea id="achDesc"></textarea></div>
+        </div>
+        <div class="form-group">
+          <label>Photo (optional)</label>
+          <input type="file" id="achImageInput" accept="image/*">
+          <input type="hidden" id="achRemoveImage" value="">
+          <div class="image-preview-wrap" id="achImagePreviewWrap" style="display:none;">
+            <img id="achImagePreview" alt="Photo preview">
+            <button type="button" class="image-remove-btn" id="achImageRemoveBtn" title="Remove photo">&times;</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save achievement</button>
+        <button type="button" class="btn btn-outline" id="cancelAchBtn">Cancel</button>
+      </form>
+
+      <div class="card"><div id="achListAdmin" class="empty-state">Loading…</div></div>
+    </section>
+
+    <!-- ---------- EVENTS & CONTRIBUTIONS ---------- -->
+    <section class="panel" id="panel-events">
+      <div class="panel-head">
+        <div><h2>Events &amp; contributions</h2><p>Conferences, seminars, teaching, workshops, and fieldwork. Mark each as upcoming, ongoing, or past, and attach photos/videos — even large video files from your drive.</p></div>
+        <button class="btn btn-gold" id="newEventBtn">+ Add event</button>
+      </div>
+
+      <form class="card" id="eventForm" style="display:none;">
+        <input type="hidden" id="eventId">
+        <div class="form-grid">
+          <div class="form-group span-2"><label>Title</label><input type="text" id="eventTitle" required></div>
+          <div class="form-group">
+            <label>Type</label>
+            <select id="eventType">
+              <option value="conference">Conference</option>
+              <option value="seminar">Seminar</option>
+              <option value="teaching">Teaching</option>
+              <option value="workshop">Workshop</option>
+              <option value="fieldwork">Fieldwork</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group" id="eventOtherTypeWrap" style="display:none;">
+            <label>Custom event type</label>
+            <input type="text" id="eventOtherType" placeholder="e.g. Radio interview, Book chapter talk">
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="eventStatus">
+              <option value="upcoming">Upcoming</option>
+              <option value="ongoing">Ongoing</option>
+              <option value="past">Past</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Location</label><input type="text" id="eventLocation"></div>
+          <div class="form-group"><label>Start date</label><input type="date" id="eventDate"></div>
+          <div class="form-group"><label>End date (optional)</label><input type="date" id="eventEndDate"></div>
+          <div class="form-group span-2"><label>Description</label><textarea id="eventDesc"></textarea></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save event</button>
+        <button type="button" class="btn btn-outline" id="cancelEventBtn">Cancel</button>
+      </form>
+
+      <!-- Media manager for a selected event -->
+      <div class="card" id="eventMediaCard" style="display:none;">
+        <h3 id="eventMediaTitle">Photos &amp; videos</h3>
+        <p class="form-hint">Accepts large files — long lecture recordings, drone footage, camera-trap clips, high-res photos, straight from your computer or an external/internal drive.</p>
+        <div class="upload-zone" id="mediaDropzone">
+          <p>Click or drag photos/videos here to add them (multiple files allowed)</p>
+          <input type="file" id="mediaInput" accept="image/*,video/*" multiple>
+        </div>
+        <div class="media-grid" id="mediaPendingGrid"></div>
+        <button type="button" class="btn btn-primary" id="mediaSaveBtn" style="display:none; margin-top:14px;">Save changes</button>
+        <div class="progress-track" id="mediaProgressTrack" style="display:none;"><div class="progress-fill" id="mediaProgressFill"></div></div>
+        <div class="progress-label" id="mediaProgressLabel"></div>
+        <h4 style="margin-top:24px; font-size:0.95rem; color:var(--ink-soft);">Already uploaded</h4>
+        <div class="media-grid" id="mediaGrid"></div>
+      </div>
+
+      <div class="card"><div id="eventListAdmin" class="empty-state">Loading…</div></div>
+    </section>
+
+    <!-- ---------- MESSAGES ---------- -->
+    <section class="panel" id="panel-messages">
+      <div class="panel-head">
+        <div><h2>Messages</h2><p>Submissions from the Contact form on the public site.</p></div>
+      </div>
+      <div class="card"><div id="messageListAdmin" class="empty-state">Loading…</div></div>
+    </section>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <section class="panel" id="panel-settings">
+      <div class="panel-head">
+        <div><h2>Settings</h2><p>Manage your admin login.</p></div>
+      </div>
+
+      <form class="card" id="passwordForm">
+        <h3>Change password</h3>
+        <div class="form-grid">
+          <div class="form-group"><label>Current password</label><input type="password" id="currentPassword" required></div>
+          <div class="form-group"><label>New password (min. 8 characters)</label><input type="password" id="newPassword" minlength="8" required></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Update password</button>
+        <span id="passwordNote" style="margin-left:12px; font-size:0.85rem;"></span>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>
